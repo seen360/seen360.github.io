@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دعوة إلى أهِلّة</title>
+<meta name="description" content="افتح الدعوة في تطبيق أهِلّة، التقويم الهجري والميلادي.">
+<meta property="og:title" content="دعوة إلى أهِلّة">
+<meta property="og:description" content="افتح الدعوة في تطبيق أهِلّة، التقويم الهجري والميلادي.">
+<meta property="og:image" content="https://seen360.github.io/app-icon.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F3EDE1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0C0A" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="/app-icon.png">
+<!--
+  The invite page of أهِلّة (the owner's decision, 2026-12-17: on GitHub Pages until a domain).
+  The same file is index.html and 404.html: GitHub Pages answers every /i/<token> with 404.html,
+  and the script reads the token from the address. System fonts only: Thmanyah never goes on
+  the web (docs/DECISIONS.md).
+-->
+<style>
+  :root {
+    --bg: #F3EDE1; --surface: #FBF8F2; --text: #1E1A15; --text2: #5B5348; --line: #E2D9C9;
+    --primary: #1E1A15; --on-primary: #FBF8F2; --accent: #C2362B;
+    color-scheme: light dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; min-height: 100dvh;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, "SF Arabic", system-ui, "Segoe UI", Tahoma, "Geeza Pro", sans-serif;
+    line-height: 1.6;
+    display: flex; flex-direction: column; align-items: center;
+    padding: max(40px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+    -webkit-text-size-adjust: 100%;
+  }
+  main { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .icon { width: 104px; height: 104px; border-radius: 24px; box-shadow: 0 8px 24px rgba(60, 44, 20, 0.18); }
+  .icon.dark { display: none; }
+  h1 { font-size: 28px; line-height: 1.4; margin: 4px 0 0; font-weight: 700; text-align: center; }
+  .lead { margin: 0; color: var(--text2); font-size: 17px; text-align: center; }
+  .card {
+    width: 100%; background: var(--surface); border-radius: 22px; padding: 22px 20px;
+    display: flex; flex-direction: column; gap: 14px;
+    box-shadow: 0 1px 2px rgba(60, 44, 20, 0.08), 0 6px 20px rgba(60, 44, 20, 0.06);
+  }
+  .button {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 52px; border-radius: 26px; padding: 0 22px;
+    font: inherit; font-size: 17px; font-weight: 600; text-decoration: none; cursor: pointer; border: 0;
+  }
+  .button.primary { background: var(--primary); color: var(--on-primary); }
+  .button.secondary { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+  .button:active { transform: scale(0.97); }
+  .step { margin: 0; color: var(--text2); font-size: 15px; }
+  .step strong { color: var(--text); font-weight: 600; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 4px 0; width: 100%; }
+  .small { font-size: 13px; color: var(--text2); text-align: center; margin: 0; }
+  .copied { color: var(--text); font-weight: 600; }
+  [hidden] { display: none !important; }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0D0C0A; --surface: #1F1C18; --text: #F0E9DC; --text2: #B4AA99; --line: #2E2A24;
+      --primary: #EDE5D6; --on-primary: #16130F; --accent: #E0574B;
+    }
+    .icon.light { display: none; }
+    .icon.dark { display: block; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon light" src="/app-icon.png" alt="" width="104" height="104">
+  <img class="icon dark" src="/app-icon-dark.png" alt="" width="104" height="104">
+
+  <section id="invite" hidden>
+    <h1>وصلتك دعوة في أهِلّة</h1>
+    <p class="lead">تفتح الدعوة في التطبيق، وتظهر المواعيد المشتركة في تقويمك.</p>
+  </section>
+  <section id="home">
+    <h1>أهِلّة</h1>
+    <p class="lead">التقويم الهجري والميلادي، ومواعيد العائلة والأصدقاء في مكان واحد.</p>
+  </section>
+
+  <div class="card" id="invite-card" hidden>
+    <a class="button primary" id="open" href="ahilla://">افتح في أهِلّة</a>
+    <hr>
+    <p class="step"><strong>ليس لديك التطبيق؟</strong> يمكنك تنزيله من الرابط التالي، ثم الرجوع إلى هذه الصفحة والضغط على «افتح في أهِلّة».</p>
+    <a class="button secondary" id="get" href="https://testflight.apple.com/join/s28jpXPY">تنزيل أهِلّة للآيفون</a>
+    <hr>
+    <p class="step"><strong>لم يفتح التطبيق؟</strong> يمكنك نسخ الرابط ولصقه في أهِلّة من «الأصدقاء» ثم «وصلتك دعوة؟».</p>
+    <button class="button secondary" id="copy" type="button">نسخ الرابط</button>
+  </div>
+
+  <div class="card" id="home-card">
+    <a class="button primary" href="https://testflight.apple.com/join/s28jpXPY">تنزيل أهِلّة للآيفون</a>
+  </div>
+
+  <p class="small">أهِلّة للآيفون</p>
+</main>
+<script>
+  (function () {
+    var match = /\/i\/([A-Za-z0-9_-]{6,64})\/?$/.exec(location.pathname);
+    if (!match) return;
+    var token = match[1];
+    document.title = 'دعوة إلى أهِلّة';
+    document.getElementById('invite').hidden = false;
+    document.getElementById('invite-card').hidden = false;
+    document.getElementById('home').hidden = true;
+    document.getElementById('home-card').hidden = true;
+    document.getElementById('open').href = 'ahilla://i/' + token;
+
+    var copy = document.getElementById('copy');
+    copy.addEventListener('click', function () {
+      var link = location.origin + '/i/' + token;
+      var done = function () {
+        copy.textContent = 'تم نسخ الرابط';
+        copy.classList.add('copied');
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(done, function () { window.prompt('انسخ الرابط:', link); });
+      } else {
+        window.prompt('انسخ الرابط:', link);
+      }
+    });
+  })();
+</script>
+</body>
+</html>
